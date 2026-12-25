@@ -35,7 +35,7 @@ const AboutPage = () => {
     <div className="about-page-container">
       <div className="about-hero">
         <h1 className="about-title stunning-title">About DermaScan <span className="highlight">AI</span></h1>
-        <p className="about-subtitle">Pioneering the future of dermatological insights through intelligent technology.</p>
+        <p className="about-subtitle">An early look at skin concerns, built to get you to a doctor sooner.</p>
         <select aria-label="Language" onChange={handleLanguageChange} value={language} className="about-cta" disabled={isTranslating}>
           <option value="en">English</option>
           <option value="yo">Yoruba</option>

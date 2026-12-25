@@ -22,16 +22,16 @@
 
 .about-title {
   font-size: 3rem; /* Override global */
-  color: #2c3e50;
+  color: #2a1712;
 }
 
 .about-title .highlight {
-  color: #3498db;
+  color: #b5451f;
 }
 
 .about-subtitle {
   font-size: 1.2rem;
-  color: #555;
+  color: #5f4c44;
   max-width: 600px;
   margin: 0 auto;
   font-weight: 300;
@@ -62,11 +62,11 @@
 }
 
 .section-subheader {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Hanken Grotesk', sans-serif;
   font-size: 1.8rem;
-  color: #3498db;
+  color: #b5451f;
   margin-bottom: 15px;
-  border-left: 4px solid #3498db;
+  border-left: 4px solid #b5451f;
   padding-left: 10px;
 }
 
@@ -89,8 +89,8 @@
 }
 
 .tech-highlight-item {
-    background-color: #eaf2f8;
-    color: #2c3e50;
+    background-color: #f7e4d8;
+    color: #2a1712;
     padding: 10px 15px;
     border-radius: 20px;
     font-size: 0.9rem;

@@ -42,7 +42,7 @@
 }
 
 .chat-message.user {
-  background-color: #3498db;
+  background-color: #b5451f;
   color: white;
   align-self: flex-end;
   border-bottom-right-radius: 5px;
@@ -77,12 +77,12 @@
 }
 
 .chat-input-area input:focus {
-  border-color: #3498db;
+  border-color: #b5451f;
 }
 
 .chat-input-area button {
   margin-left: 10px;
-  background-color: #3498db;
+  background-color: #b5451f;
   color: white;
   border: none;
   border-radius: 20px;
@@ -98,13 +98,13 @@
 }
 
 .chat-input-area button:hover:not(:disabled) {
-  background-color: #2980b9;
+  background-color: #8f3415;
 }
 
 .typing-indicator span {
   height: 8px;
   width: 8px;
-  background-color: #999;
+  background-color: #5f4c44;
   border-radius: 50%;
   display: inline-block;
   margin: 0 2px;
