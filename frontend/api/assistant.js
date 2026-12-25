@@ -129,7 +129,7 @@ module.exports = async (req, res) => {
   if (req.headers.origin && !sameHost(req.headers.origin, req.headers.host)) {
     return res.status(403).json({ error: 'Forbidden' });
   }
-  const key = process.env.GEMINI_API_KEY;
+  const key = (process.env.GEMINI_API_KEY || process.env.REACT_APP_GEMINI_API_KEY);
   if (!key) return res.status(503).json({ error: 'The assistant is not configured' });
 
   const body = buildRequest(req.body ?? {});
