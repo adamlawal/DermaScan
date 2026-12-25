@@ -6,7 +6,7 @@ Take or upload up to four photos of a skin lesion and get a preliminary AI readi
 
 ## What it does
 
-- **Scan**: a MobileNetV2-style network trained on the HAM10000 dataset predicts one of seven lesion types.
+- **Scan**: a small convolutional network trained on the HAM10000 dataset predicts one of seven lesion types.
 - **Safety first**: results that can be cancer (melanoma, basal cell carcinoma, actinic keratoses) always point to a doctor and never offer home treatment.
 - **Assistant**: chat about the result in English, Yoruba, Hausa or another language.
 - **History**: scans and chats are kept in your browser only.
