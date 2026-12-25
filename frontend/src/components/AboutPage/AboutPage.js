@@ -1,34 +1,32 @@
 import React, { useState } from 'react';
 import './AboutPage.css';
-import { translateText } from '../../services/translateService';
+import originalContent from '../../content/about.json';
+import { translateAbout } from '../../services/translateService';
 
 const AboutPage = () => {
   const [language, setLanguage] = useState('en');
   const [translatedText, setTranslatedText] = useState({});
   const [isTranslating, setIsTranslating] = useState(false);
 
-  const originalContent = {
-    mission: "To empower individuals and healthcare professionals with accessible, accurate, and AI-driven skin health analysis, fostering early detection and proactive skin care for a healthier tomorrow.",
-    vision: "To be the leading global platform for AI-powered dermatological screening, recognized for our commitment to innovation, user privacy, and the continuous advancement of skin health awareness and management.",
-    technology: "DermaScan AI is built upon cutting-edge artificial intelligence and machine learning models. Our system is trained on a diverse and extensive dataset of dermatological images, allowing it to identify patterns and characteristics associated with various skin conditions.",
-    disclaimer: "Note: DermaScan AI is intended for informational purposes and preliminary assessment. It is not a substitute for professional medical diagnosis or treatment by a qualified dermatologist.",
-    contact: "We are passionate about skin health and technology. If you have questions, partnership inquiries, or feedback, we'd love to hear from you."
-  };
+  const [failed, setFailed] = useState(false);
 
   const handleLanguageChange = async (e) => {
     const selectedLang = e.target.value;
-    setLanguage(selectedLang);
-    setIsTranslating(true);
-
-    const entries = Object.entries(originalContent);
-    const newTranslatedText = {};
-
-    for (const [key, value] of entries) {
-      newTranslatedText[key] = selectedLang === 'en' ? value : await translateText(value, selectedLang);
+    setFailed(false);
+    if (selectedLang === 'en') {
+      setLanguage('en');
+      return;
     }
-
-    setTranslatedText(newTranslatedText);
-    setIsTranslating(false);
+    setIsTranslating(true);
+    try {
+      setTranslatedText(await translateAbout(selectedLang));
+      setLanguage(selectedLang);
+    } catch (error) {
+      console.error('Translation error:', error);
+      setFailed(true);
+    } finally {
+      setIsTranslating(false);
+    }
   };
 
   const t = (key) => (language === 'en' ? originalContent[key] : translatedText[key] || originalContent[key]);
@@ -38,12 +36,13 @@ const AboutPage = () => {
       <div className="about-hero">
         <h1 className="about-title stunning-title">About DermaScan <span className="highlight">AI</span></h1>
         <p className="about-subtitle">Pioneering the future of dermatological insights through intelligent technology.</p>
-        <select onChange={handleLanguageChange} value={language} className="about-cta" disabled={isTranslating}>
+        <select aria-label="Language" onChange={handleLanguageChange} value={language} className="about-cta" disabled={isTranslating}>
           <option value="en">English</option>
           <option value="yo">Yoruba</option>
           <option value="ha">Hausa</option>
           <option value="ig">Igbo</option>
         </select>
+        {failed && <p role="alert">Translation is not available right now. Please try again later.</p>}
       </div>
 
       <section className="about-content-section mission-vision">
@@ -66,7 +65,7 @@ const AboutPage = () => {
         <div className="tech-highlights">
           <div className="tech-highlight-item"><span className="tech-icon">🧠</span> Deep Learning Models</div>
           <div className="tech-highlight-item"><span className="tech-icon">🖼️</span> Advanced Image Processing</div>
-          <div className="tech-highlight-item"><span className="tech-icon">🔒</span> Secure Data Handling</div>
+          <div className="tech-highlight-item"><span className="tech-icon">🔒</span> History Stays On Your Device</div>
           <div className="tech-highlight-item"><span className="tech-icon">📈</span> Continuous Improvement</div>
         </div>
       </section>
