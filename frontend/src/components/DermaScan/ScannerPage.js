@@ -1,7 +1,15 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { getHomeRemedies, getSkincareProducts, getDermatologists } from '../../services/geminiService';
 import { addScanToHistory } from '../../services/historyService';
 import './ScannerPage.css';
+
+// Cancers and pre-cancers need a doctor, so the app never suggests self-treatment for them.
+const NEEDS_DOCTOR = ['Melanoma', 'Basal Cell Carcinoma', 'Actinic Keratoses'];
+
+const API_URL = process.env.REACT_APP_API_URL || 'https://derma-scan-backend.onrender.com';
+
+// Links come from an AI reply, so only follow ordinary web addresses.
+const safeLink = (url) => (/^https?:\/\//i.test(url || '') ? url : undefined);
 
 const InfoCard = ({ title, data, error, isLoading }) => {
     if (isLoading) return <div className="loader">Finding {title}...</div>;
@@ -17,8 +25,8 @@ const InfoCard = ({ title, data, error, isLoading }) => {
                        <span className="item-name">{item.name}</span>
                        <span className="item-location">{item.location}</span>
                     </div>
-                    {item.linkedin && (
-                        <a href={item.linkedin} target="_blank" rel="noopener noreferrer" className="linkedin-link" title="View LinkedIn Profile" onClick={(e) => e.stopPropagation()}>
+                    {safeLink(item.linkedin) && (
+                        <a href={safeLink(item.linkedin)} target="_blank" rel="noopener noreferrer" className="linkedin-link" title="View LinkedIn Profile" onClick={(e) => e.stopPropagation()}>
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                         </a>
                     )}
@@ -31,10 +39,11 @@ const InfoCard = ({ title, data, error, isLoading }) => {
     return (
         <div className="info-card">
             <h3 className="info-title">{title}</h3>
+            <p className="info-note">Suggested by AI. Check the details before you rely on them.</p>
             <ul className="info-list">
                 {data.map((item, index) => (
                     <li key={index} className="info-list-item">
-                        <a href={item.link} target="_blank" rel="noopener noreferrer">
+                        <a href={safeLink(item.link)} target="_blank" rel="noopener noreferrer">
                             {renderListItemContent(item)}
                         </a>
                     </li>
@@ -133,14 +142,12 @@ const ScannerPage = ({ navigateTo }) => {
     });
 
     try {
-      const response = await fetch('https://derma-scan-backend.onrender.com/predict', {
+      const response = await fetch(`${API_URL}/predict`, {
         method: 'POST', body: formData,
       });
       if (!response.ok) throw new Error('Failed to fetch prediction');
       const data = await response.json();
       
-      console.log("Data received from backend:", data);
-
       const diagnosisLabel = data.label || data.prediction || data.class_name;
 
       if (diagnosisLabel && typeof data.confidence === 'number') {
@@ -241,14 +248,21 @@ const ScannerPage = ({ navigateTo }) => {
                       </div>
                   </div>
                   <p className="disclaimer">Note: This is an AI-generated assessment and not a substitute for professional medical advice.</p>
+                  {NEEDS_DOCTOR.includes(result.label) && (
+                    <p className="see-doctor" role="alert">Please see a doctor or dermatologist soon. This result can be a sign of skin cancer, and early treatment matters.</p>
+                  )}
                 </div>
 
                 <div className="post-analysis-actions">
                     <h4 className="next-steps-title">Next Steps</h4>
                     <div className="action-buttons-grid">
                       <button className="action-button" onClick={() => navigateTo('dermascan-ai', { condition: result.label })}>Ask DermaScan AI</button>
-                      <button className="action-button" onClick={() => handleGetInfo('remedies')}>Get Home Remedies</button>
-                      <button className="action-button" onClick={() => handleGetInfo('products')}>Get Skincare Products</button>
+                      {!NEEDS_DOCTOR.includes(result.label) && (
+                        <>
+                          <button className="action-button" onClick={() => handleGetInfo('remedies')}>Get Home Remedies</button>
+                          <button className="action-button" onClick={() => handleGetInfo('products')}>Get Skincare Products</button>
+                        </>
+                      )}
                       <button className="action-button" onClick={() => handleGetInfo('dermatologists')}>Contact Dermatologists</button>
                     </div>
                 </div>
