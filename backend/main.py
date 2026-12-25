@@ -1,8 +1,10 @@
-from fastapi import FastAPI, File, UploadFile
+from typing import List
+
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from utils import load_model, predict_image
 from io import BytesIO
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 app = FastAPI()
 
@@ -21,12 +23,23 @@ app.add_middleware(
 
 model = load_model()
 
+MAX_FILES = 5
+MAX_BYTES = 10 * 1024 * 1024
+
 @app.post("/predict")
 async def predict(files: List[UploadFile] = File(...)):
+    if len(files) > MAX_FILES:
+        raise HTTPException(status_code=400, detail=f"Send at most {MAX_FILES} images")
     predictions = []
     for file in files:
-        image_bytes = await file.read()
-        image = Image.open(BytesIO(image_bytes))
+        image_bytes = await file.read(MAX_BYTES + 1)
+        if len(image_bytes) > MAX_BYTES:
+            raise HTTPException(status_code=413, detail="Each image must be 10 MB or smaller")
+        try:
+            image = Image.open(BytesIO(image_bytes))
+            image.load()
+        except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
+            raise HTTPException(status_code=400, detail="That file is not a readable image")
         label, score  = predict_image(image, model)
         predictions.append(
             {'label': label,
