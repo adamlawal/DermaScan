@@ -1,9 +1,9 @@
 /* Global Styles */
 body {
   margin: 0;
-  font-family: 'Montserrat', sans-serif;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  color: #ffff;
+  font-family: 'Hanken Grotesk', sans-serif;
+  background: #fdf6f1;
+  color: #2a1712;
   line-height: 1.6;
   overflow-x: hidden; /* Prevent horizontal scroll */
 }
@@ -25,37 +25,40 @@ body {
 
 /* Stunning Title General Style (can be used in components) */
 .stunning-title {
-  font-family: 'Playfair Display', serif;
-  color: #2c3e50;
-  font-size: 2.8rem;
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #2a1712;
+  font-size: 3rem;
   margin-bottom: 20px;
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
 }
 
 /* General Button Style */
 .cta-button {
-  background: linear-gradient(45deg, #3498db, #2980b9);
-  color: white;
-  border: none;
-  padding: 12px 28px;
-  border-radius: 50px;
-  font-size: 1.1rem;
-  font-weight: 600;
+  background: #b5451f;
+  color: #fff;
+  border: 0;
+  padding: 16px 28px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   text-decoration: none; /* For anchor tags styled as buttons */
 }
 
-.cta-button:hover,
-.cta-button:focus {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-  background: linear-gradient(45deg, #2980b9, #3498db);
+.cta-button:hover {
+  background: #8f3415;
+}
+
+:focus-visible {
+  outline: 3px solid #b5451f;
+  outline-offset: 3px;
 }
 
 .app-footer {
-  background-color: #2c3e50;
+  background-color: #2a1712;
   color: #ecf0f1;
   padding: 20px;
   font-size: 0.9rem;

@@ -1,19 +1,18 @@
 .app-header {
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: #fdf6f1;
   padding: 15px 0;
   position: fixed; /* Changed from sticky to fixed for consistent behavior */
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  backdrop-filter: blur(10px);
   transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  
 }
 
 .app-header.scrolled {
-  background-color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background-color: #fdf6f1;
+  box-shadow: 0 1px 0 #e2cabc;
   padding: 10px 0;
 }
 
@@ -28,20 +27,23 @@
 }
 
 .logo {
-  font-family: 'Playfair Display', serif;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: 'Hanken Grotesk', sans-serif;
   font-size: 1.8rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: #2a1712;
   cursor: pointer;
   transition: color 0.3s ease;
 }
 
 .logo:hover {
-  color: #3498db;
+  color: #b5451f;
 }
 
 .logo .logo-ai {
-  color: #3498db;
+  color: #b5451f;
   font-weight: bold;
 }
 
@@ -51,10 +53,10 @@
 }
 
 .nav-button {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Hanken Grotesk', sans-serif;
   background: none;
   border: none;
-  color: #34495e;
+  color: #2a1712;
   margin-left: 25px;
   font-size: 1rem;
   font-weight: 600;
@@ -72,13 +74,13 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  background-color: #3498db;
+  background-color: #b5451f;
   transition: width 0.3s ease;
 }
 
 .nav-button:hover,
 .nav-button.active { /* Add an 'active' class if you implement active link highlighting */
-  color: #3498db;
+  color: #b5451f;
 }
 
 .nav-button:hover::after,
@@ -91,7 +93,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #2c3e50;
+  color: #2a1712;
   padding: 5px;
 }
 

@@ -27,13 +27,13 @@ const Header = ({ navigateTo }) => {
   return (
     <header className={`app-header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
-        <div className="logo" onClick={() => handleNavClick('main')}>
+        <button className="logo" onClick={() => handleNavClick('main')}>
           DermaScan <span className="logo-ai">AI</span>
-        </div>
+        </button>
         <nav className={`nav-links ${isMobileMenuOpen ? 'open' : ''}`}>
-          <button onClick={() => handleNavClick('main')} className="nav-button">Main</button>
-          <button onClick={() => handleNavClick('scanner')} className="nav-button">Scanner</button>
-          <button onClick={() => handleNavClick('dermascan-ai')} className="nav-button">DermaScan AI</button>
+          <button onClick={() => handleNavClick('main')} className="nav-button">Home</button>
+          <button onClick={() => handleNavClick('scanner')} className="nav-button">Scan a spot</button>
+          <button onClick={() => handleNavClick('dermascan-ai')} className="nav-button">Ask a question</button>
           <button onClick={() => handleNavClick('history')} className="nav-button">History</button>
           <button onClick={() => handleNavClick('about')} className="nav-button">About</button>
         </nav>
