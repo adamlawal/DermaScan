@@ -3,6 +3,10 @@ import { getChatbotResponse } from '../../services/geminiService';
 import { addChatToHistory, getChatHistory } from '../../services/historyService';
 import './AIDoctorPage.css';
 
+// Turns **bold** into elements, so replies are never treated as HTML.
+const renderBold = (text) =>
+  text.split(/\*\*(.*?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+
 const AIDoctorPage = ({ diagnosedCondition }) => {
   const [history, setHistory] = useState([]);
   const [userInput, setUserInput] = useState('');
@@ -38,7 +42,7 @@ const AIDoctorPage = ({ diagnosedCondition }) => {
     setUserInput('');
     setIsLoading(true);
 
-    const botResponseText = await getChatbotResponse(newHistory, userInput);
+    const botResponseText = await getChatbotResponse(diagnosedCondition, newHistory);
     const botMessage = { role: 'assistant', text: botResponseText };
 
     setHistory(prev => [...prev, botMessage]);
@@ -58,7 +62,7 @@ const AIDoctorPage = ({ diagnosedCondition }) => {
         <div className="chat-history">
           {history.map((msg, index) => (
             <div key={index} className={`chat-message ${msg.role}`}>
-              <p dangerouslySetInnerHTML={{ __html: msg.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+              <p>{renderBold(msg.text)}</p>
             </div>
           ))}
           {isLoading && (
